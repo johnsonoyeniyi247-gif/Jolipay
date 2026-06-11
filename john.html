@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOLIPAY</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f3f3f3;
+}
+
+/* HEADER */
+
+.header{
+background:linear-gradient(45deg,#b30000,#ff1a1a);
+color:white;
+padding:20px;
+text-align:center;
+font-size:40px;
+font-weight:bold;
+letter-spacing:3px;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+margin:15px;
+background:white;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.top{
+background:linear-gradient(135deg,#c40000,#ff3333);
+padding:25px;
+color:white;
+}
+
+.balance-box{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+color:#c40000;
+}
+
+.balance-box h2{
+font-size:20px;
+}
+
+.balance{
+font-size:45px;
+font-weight:bold;
+margin-top:10px;
+}
+
+/* BUTTONS */
+
+.button-row{
+display:flex;
+gap:10px;
+margin-top:20px;
+}
+
+.btn{
+flex:1;
+padding:16px;
+border:none;
+border-radius:15px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.claim-btn{
+background:white;
+color:#c40000;
+}
+
+.withdraw-btn{
+background:black;
+color:white;
+}
+
+.timer{
+text-align:center;
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+}
+
+/* CARD */
+
+.card{
+background:white;
+margin:15px;
+padding:20px;
+border-radius:20px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.card h3{
+color:#c40000;
+margin-bottom:15px;
+}
+
+/* REFERRAL */
+
+.ref-box{
+background:#fff5f5;
+border:2px dashed #c40000;
+padding:20px;
+border-radius:15px;
+text-align:center;
+}
+
+.ref-code{
+font-size:30px;
+font-weight:bold;
+color:#c40000;
+}
+
+.ref-earn{
+margin-top:10px;
+font-size:18px;
+font-weight:bold;
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.stat{
+background:linear-gradient(45deg,#c40000,#ff3333);
+padding:20px;
+border-radius:15px;
+text-align:center;
+color:white;
+}
+
+.stat h2{
+font-size:30px;
+}
+
+/* PAYMENTS */
+
+.transaction{
+background:#fafafa;
+border-left:5px solid #c40000;
+padding:15px;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.transaction strong{
+color:#c40000;
+}
+
+/* MENU */
+
+.menu-buttons{
+display:flex;
+gap:10px;
+margin:15px;
+}
+
+.menu-btn{
+flex:1;
+background:#c40000;
+color:white;
+padding:15px;
+border:none;
+border-radius:15px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* PAGES */
+
+.page{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+z-index:999;
+overflow:auto;
+}
+
+.page-header{
+background:#c40000;
+color:white;
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.page-content{
+padding:20px;
+}
+
+/* BANK BOX */
+
+.bank-box{
+background:#fff3f3;
+border:2px solid #c40000;
+padding:20px;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.bank-box select{
+width:100%;
+padding:15px;
+margin-top:15px;
+border-radius:12px;
+border:1px solid #ccc;
+}
+
+.bank-info{
+margin-top:20px;
+line-height:30px;
+color:#c40000;
+font-weight:bold;
+}
+
+/* FORM */
+
+.page-content input{
+width:100%;
+padding:15px;
+border-radius:12px;
+border:1px solid #ccc;
+margin-top:15px;
+}
+
+.submit-btn{
+width:100%;
+padding:16px;
+background:#c40000;
+color:white;
+border:none;
+border-radius:15px;
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.close-btn{
+width:100%;
+padding:16px;
+background:black;
+color:white;
+border:none;
+border-radius:15px;
+margin-top:10px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.approval{
+margin-top:20px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+color:#c40000;
+}
+
+/* HISTORY */
+
+.history-item{
+background:#fff5f5;
+padding:15px;
+border-left:5px solid #c40000;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+/* SUCCESS PAGE */
+
+.success-page{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(45deg,#ff0000,#ff6666);
+z-index:1000;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.success-content{
+margin-top:120px;
+position:relative;
+z-index:2;
+}
+
+.success-content h1{
+font-size:50px;
+}
+
+.success-content h2{
+margin-top:20px;
+font-size:30px;
+}
+
+/* BALLOONS */
+
+.balloon{
+position:absolute;
+width:70px;
+height:90px;
+border-radius:50%;
+animation:float 8s infinite;
+}
+
+.red{
+background:red;
+}
+
+.white{
+background:white;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh);
+}
+
+100%{
+transform:translateY(-200px);
+}
+
+}
+
+.footer{
+text-align:center;
+padding:20px;
+color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+JOLIPAY
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+<div class="top">
+
+<div class="balance-box">
+
+<h2>Welcome Bonus</h2>
+
+<div class="balance" id="balance">
+₦10,000
+</div>
+
+</div>
+
+<div class="button-row">
+
+<button class="btn claim-btn" id="claimBtn">
+CLAIM ₦500
+</button>
+
+<button class="btn withdraw-btn" onclick="openWithdrawPage()">
+WITHDRAW
+</button>
+
+</div>
+
+<div class="timer">
+Claim Timer:
+<span id="claimTimer">15:00</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- MENU -->
+
+<div class="menu-buttons">
+
+<button class="menu-btn" onclick="openHistoryPage()">
+Transaction History
+</button>
+
+<button class="menu-btn" onclick="openPendingPage()">
+Pending Withdraws
+</button>
+
+</div>
+
+<!-- REFERRAL -->
+
+<div class="card">
+
+<h3>Your Referral Code</h3>
+
+<div class="ref-box">
+
+<div class="ref-code" id="refCode">
+JOLLY00000
+</div>
+
+<div class="ref-earn">
+Earn ₦1,500 Per Referral
+</div>
+
+</div>
+
+</div>
+
+<!-- STATS -->
+
+<div class="card">
+
+<h3>JOLIPAY Statistics</h3>
+
+<div class="stats">
+
+<div class="stat">
+<h2>500,000</h2>
+<p>Transactions</p>
+</div>
+
+<div class="stat">
+<h2>1,000,000</h2>
+<p>Users</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- SUCCESSFUL PAYMENTS -->
+
+<div class="card">
+
+<h3>Successful Payments</h3>
+
+<div id="paymentList"></div>
+
+</div>
+
+<!-- WITHDRAW PAGE -->
+
+<div class="page" id="withdrawPage">
+
+<div class="page-header">
+Unlock Withdraw
+</div>
+
+<div class="page-content">
+
+<div class="bank-box">
+
+<h3>Select Nigerian Bank</h3>
+
+<select id="bankSelect" onchange="changeBank()">
+
+<option>Opay</option>
+<option>Palmpay</option>
+<option>Moniepoint</option>
+<option>GTBank</option>
+<option>UBA</option>
+<option>Access Bank</option>
+<option>First Bank</option>
+<option>Zenith Bank</option>
+
+</select>
+
+<div class="bank-info">
+
+Selected Bank:
+<span id="selectedBank">Opay</span>
+
+<br><br>
+
+Account Number:
+<br>
+9026186537
+
+<br><br>
+
+Account Name:
+<br>
+Oyeniyi John Anuoluwapo
+
+</div>
+
+</div>
+
+<input type="file" id="receipt">
+
+<button class="submit-btn" onclick="submitReceipt()">
+SUBMIT RECEIPT
+</button>
+
+<div class="approval" id="approvalText"></div>
+
+<button class="close-btn" onclick="closeWithdrawPage()">
+CLOSE
+</button>
+
+</div>
+
+</div>
+
+<!-- HISTORY PAGE -->
+
+<div class="page" id="historyPage">
+
+<div class="page-header">
+Transaction History
+</div>
+
+<div class="page-content">
+
+<div id="historyList">
+
+<div class="history-item">
+No Transactions Yet
+</div>
+
+</div>
+
+<button class="close-btn" onclick="closeHistoryPage()">
+CLOSE
+</button>
+
+</div>
+
+</div>
+
+<!-- PENDING PAGE -->
+
+<div class="page" id="pendingPage">
+
+<div class="page-header">
+Pending Withdraws
+</div>
+
+<div class="page-content">
+
+<div id="pendingList">
+
+<div class="history-item">
+No Pending Withdraws
+</div>
+
+</div>
+
+<button class="close-btn" onclick="closePendingPage()">
+CLOSE
+</button>
+
+</div>
+
+</div>
+
+<!-- SUCCESS PAGE -->
+
+<div class="success-page" id="successPage">
+
+<div class="balloon red" style="left:10%;animation-delay:0s;"></div>
+<div class="balloon white" style="left:30%;animation-delay:2s;"></div>
+<div class="balloon red" style="left:50%;animation-delay:4s;"></div>
+<div class="balloon white" style="left:70%;animation-delay:1s;"></div>
+<div class="balloon red" style="left:90%;animation-delay:3s;"></div>
+
+<div class="success-content">
+
+<h1>🎉 Congratulations 🎉</h1>
+
+<h2>
+Account Name:
+<br>
+Oyeniyi John Anuoluwapo
+</h2>
+
+<p style="margin-top:20px;font-size:28px;">
+Amount Received: ₦60,000
+</p>
+
+<p style="margin-top:10px;font-size:24px;">
+Successful
+</p>
+
+<button class="close-btn" onclick="closeSuccessPage()">
+CLOSE
+</button>
+
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 JOLIPAY
+</div>
+
+<script>
+
+/* BALANCE */
+
+let balance = 10000;
+
+/* TIMER */
+
+let claimSeconds = 900;
+let timerRunning = false;
+
+function updateClaimTimer(){
+
+if(timerRunning){
+
+let mins = Math.floor(claimSeconds / 60);
+let secs = claimSeconds % 60;
+
+document.getElementById("claimTimer").innerHTML =
+`${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+
+if(claimSeconds > 0){
+
+claimSeconds--;
+
+}else{
+
+timerRunning = false;
+claimSeconds = 900;
+
+}
+
+}
+
+}
+
+setInterval(updateClaimTimer,1000);
+
+/* CLAIM */
+
+document.getElementById("claimBtn").addEventListener("click",function(){
+
+if(!timerRunning){
+
+balance += 500;
+
+document.getElementById("balance").innerHTML =
+"₦" + balance.toLocaleString();
+
+timerRunning = true;
+
+addHistory("Claimed ₦500 Successfully");
+
+alert("₦500 Added Successfully");
+
+}else{
+
+alert("Please wait for timer");
+
+}
+
+});
+
+/* REFERRAL */
+
+function generateReferral(){
+
+let random =
+Math.floor(10000 + Math.random() * 90000);
+
+return "JOLLY" + random;
+
+}
+
+document.getElementById("refCode").innerHTML =
+generateReferral();
+
+/* CHANGE BANK */
+
+function changeBank(){
+
+let bank =
+document.getElementById("bankSelect").value;
+
+document.getElementById("selectedBank").innerHTML =
+bank;
+
+}
+
+/* OPEN PAGES */
+
+function openWithdrawPage(){
+document.getElementById("withdrawPage").style.display="block";
+}
+
+function closeWithdrawPage(){
+document.getElementById("withdrawPage").style.display="none";
+}
+
+function openHistoryPage(){
+document.getElementById("historyPage").style.display="block";
+}
+
+function closeHistoryPage(){
+document.getElementById("historyPage").style.display="none";
+}
+
+function openPendingPage(){
+document.getElementById("pendingPage").style.display="block";
+}
+
+function closePendingPage(){
+document.getElementById("pendingPage").style.display="none";
+}
+
+function closeSuccessPage(){
+document.getElementById("successPage").style.display="none";
+}
+
+/* HISTORY */
+
+function addHistory(text){
+
+let history =
+document.getElementById("historyList");
+
+if(history.innerHTML.includes("No Transactions Yet")){
+
+history.innerHTML = "";
+
+}
+
+let div = document.createElement("div");
+
+div.className = "history-item";
+
+div.innerHTML = text;
+
+history.prepend(div);
+
+}
+
+/* PENDING */
+
+function addPending(text){
+
+let pending =
+document.getElementById("pendingList");
+
+if(pending.innerHTML.includes("No Pending Withdraws")){
+
+pending.innerHTML = "";
+
+}
+
+let div = document.createElement("div");
+
+div.className = "history-item";
+
+div.innerHTML = text;
+
+pending.prepend(div);
+
+}
+
+/* SUBMIT RECEIPT */
+
+function submitReceipt(){
+
+let receipt =
+document.getElementById("receipt").files.length;
+
+if(receipt === 0){
+
+alert("Please upload receipt");
+return;
+
+}
+
+addHistory("Withdraw Receipt Submitted");
+
+addPending("Pending Withdraw Approval");
+
+document.getElementById("approvalText").innerHTML =
+"Estimated Time: 00:00";
+
+setTimeout(function(){
+
+document.getElementById("approvalText").innerHTML =
+"Approved Successfully";
+
+document.getElementById("successPage").style.display =
+"block";
+
+},1000);
+
+}
+
+/* PAYMENTS */
+
+const names = [
+"David James",
+"Sarah Johnson",
+"Michael Peter",
+"Grace Emmanuel",
+"Daniel Kings",
+"Mercy Bright",
+"Samuel Victor",
+"Henry Paul",
+"Queen Esther",
+"Faith Daniel",
+"Victor Samuel",
+"Precious David",
+"Bright Johnson",
+"Esther Grace",
+"John Michael"
+];
+
+const amounts = [
+"₦15,000",
+"₦30,000",
+"₦60,000"
+];
+
+function generatePayments(){
+
+let html = "";
+
+for(let i=0;i<6;i++){
+
+let randomName =
+names[Math.floor(Math.random()*names.length)];
+
+let randomAmount =
+amounts[Math.floor(Math.random()*amounts.length)];
+
+html += `
+
+<div class="transaction">
+
+<strong>${randomName}</strong><br>
+
+Successfully received ${randomAmount}
+
+</div>
+
+`;
+
+}
+
+document.getElementById("paymentList").innerHTML =
+html;
+
+}
+
+generatePayments();
+
+setInterval(generatePayments,1800000);
+
+</script>
+
+</body>
+</html>
